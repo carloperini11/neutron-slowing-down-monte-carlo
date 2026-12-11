@@ -1,0 +1,21 @@
+import numpy as np 
+import matplotlib.pyplot as plt 
+
+# Simulation parameters
+E_0=0.000002 #fision neutron energy [eV]
+E_th=0.025 # thermal energy [eV]
+N=10000 # number of neutrons per moderator
+
+mod={'H-1': 1, 'H-2 (D)': 2, 'Be-9': 9, 'C-12': 12} # mass number (A)
+
+# Scattering kinematics (target at rest)
+def alpha(A):
+    return ((A-1)/(A+1))**2
+
+def xi(A):
+    if A==1:
+        return 1.0
+    
+    a=alpha(A)
+    return 1+a*np.log(a)/(1-a)
+
