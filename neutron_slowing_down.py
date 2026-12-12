@@ -19,3 +19,19 @@ def xi(A):
     a=alpha(A)
     return 1+a*np.log(a)/(1-a)
 
+# Monte Carlo
+def slow_down(A):
+    a_alpha(A)
+    E=E_0
+    n=0
+    log_losses=[]
+    history=[E]
+    while E>E_th:
+        E_new=E*(a+(1-a)*rng.random()) 
+        log_losses.append(np.log(E/E_new))
+        E=E_new
+        history.append(E)
+        n+=1
+    return n, log_losses, history
+
+
