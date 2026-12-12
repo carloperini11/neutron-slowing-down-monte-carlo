@@ -34,4 +34,14 @@ def slow_down(A):
         n+=1
     return n, log_losses, history
 
-
+results={}
+for name, A in moderators.items():
+    n_coll=[]
+    all_losses=[]
+    for _ in range(N):
+        n, losses, history,=slow_down(A)
+        n_coll.append(n)
+        all_losses.extend(losses)
+    n_coll=np.array(n_coll)
+    results[name]=(n_coll, history)
+    
