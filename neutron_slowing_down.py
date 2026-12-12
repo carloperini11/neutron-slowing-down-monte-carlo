@@ -39,7 +39,7 @@ for name, A in moderators.items():
     n_coll=[]
     all_losses=[]
     for _ in range(N):
-        n, losses, history,=slow_down(A)
+        n, losses, history=slow_down(A)
         n_coll.append(n)
         all_losses.extend(losses)
     n_coll=np.array(n_coll)
