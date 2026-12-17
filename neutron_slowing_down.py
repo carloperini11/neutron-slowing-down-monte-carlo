@@ -1,7 +1,7 @@
 import numpy as np 
 import matplotlib.pyplot as plt 
 
-# Simulation parameters
+# Simulation parameters 
 E_0=0.000002 #fision neutron energy [eV]
 E_th=0.025 # thermal energy [eV]
 N=10000 # number of neutrons per moderator
