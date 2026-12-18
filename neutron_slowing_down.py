@@ -44,4 +44,8 @@ for name, A in moderators.items():
         all_losses.extend(losses)
     n_coll=np.array(n_coll)
     results[name]=(n_coll, history)
-    
+
+    xi_mc=np.mean(all_losses)
+    n_exact=np.log(E0/E_th)/xi(A)
+    print(f"{name:8s} | alpha={alpha(A):.3f} | xi={xi(A):.4f} (MC {xi_mc:.4f}) | "
+          f"n={n_exact:.1f} (MC {n_coll.mean():.1f} +/- {n_coll.std():.1f})")
