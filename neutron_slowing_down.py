@@ -45,7 +45,15 @@ for name, A in moderators.items():
     n_coll=np.array(n_coll)
     results[name]=(n_coll, history)
 
-    xi_mc=np.mean(all_losses)
-    n_exact=np.log(E0/E_th)/xi(A)
-    print(f"{name:8s} | alpha={alpha(A):.3f} | xi={xi(A):.4f} (MC {xi_mc:.4f}) | "
-          f"n={n_exact:.1f} (MC {n_coll.mean():.1f} +/- {n_coll.std():.1f})")
+xi_mc=np.mean(all_losses)
+n_exact=np.log(E0/E_th)/xi(A)
+print(f"{name:8s} | alpha={alpha(A):.3f} | xi={xi(A):.4f} (MC {xi_mc:.4f}) | "f"n={n_exact:.1f} (MC {n_coll.mean():.1f} +/- {n_coll.std():.1f})")
+
+# Graphs
+fig, (ax1, ax2)=plt.subplots(1, 2, figsize=(11, 4.5))
+
+# Energy history of one neutron
+for name in ['H-1', 'C-12']:
+    history=results[name][1]
+    ax1.step(range(len(history)), history, where='post', label=name)
+
