@@ -64,3 +64,11 @@ ax1.set_ylabel('Neutron energy [eV]')
 ax1.set_title('Single Neutron Slowing Down')
 ax1.grid(True, alpha=0.3)
 ax1.legend()
+
+# Distribution of collisions to thermalize
+colors=['tab:blue', 'tab:orange', 'tab:green', 'tab:red']
+for (name, A), c in zip(moderators.items(), colors):
+    n_coll=results[name][0]
+    bins=np.arange(n_coll.min(), n_coll.max()+2)-0.5 # one bin per integer
+    ax2.hist(n_coll, bins=bins, alpha=0.5, color=c, label=name)
+    ax2.axvline(np.log(E0/E_th)/xi(A), color=c, linestyle='--', linewidth=1.2)
