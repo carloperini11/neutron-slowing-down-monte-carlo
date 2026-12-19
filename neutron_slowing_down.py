@@ -72,3 +72,9 @@ for (name, A), c in zip(moderators.items(), colors):
     bins=np.arange(n_coll.min(), n_coll.max()+2)-0.5 # one bin per integer
     ax2.hist(n_coll, bins=bins, alpha=0.5, color=c, label=name)
     ax2.axvline(np.log(E0/E_th)/xi(A), color=c, linestyle='--', linewidth=1.2)
+
+ax2.set_xlabel('Collisions to thermalize')
+ax2.set_ylabel('Number of neutrons')
+ax2.set_title('Monte Carlo vs ln(E0/E_th)/ξ (dashed)')
+ax2.grid(True, alpha=0.3)
+ax2.legend(loc='center', bbox_to_anchor=(0.38, 0.7))
