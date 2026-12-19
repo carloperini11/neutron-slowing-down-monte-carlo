@@ -57,3 +57,10 @@ for name in ['H-1', 'C-12']:
     history=results[name][1]
     ax1.step(range(len(history)), history, where='post', label=name)
 
+ax1.axhline(E_th, color='gray', linestyle='--', linewidth=1, label='Thermal (0.025 eV)')
+ax1.set_yscale('log')
+ax1.set_xlabel('Number of collisions')
+ax1.set_ylabel('Neutron energy [eV]')
+ax1.set_title('Single Neutron Slowing Down')
+ax1.grid(True, alpha=0.3)
+ax1.legend()
