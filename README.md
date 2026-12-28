@@ -10,3 +10,9 @@ Monte Carlo simulation of fission neutrons (2 MeV) slowing down to thermal energ
 | H-2 | 0.7253 | 0.7262 | 25.1 | 25.9 |
 | Be-9 | 0.2066 | 0.2066 | 88.1 | 88.8 |
 | C-12 | 0.1578 | 0.1578 | 115.3 | 116.0 |
+
+The MC collision count is about one higher than ln(E0/E_th)/xi because the last collision overshoots the thermal threshold. Carbon needs about six times more collisions than hydrogen, which is why water is a much more compact moderator than graphite.
+
+Assumptions: elastic scattering only, isotropic in the center-of-mass frame, target nuclei at rest, no absorption.
+
+Run with `python neutron_slowing_down.py` (requires numpy and matplotlib).
